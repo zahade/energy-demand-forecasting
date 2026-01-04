@@ -16,6 +16,81 @@ This project builds and compares 4 different forecasting models to predict hourl
 
 \*\*Key Achievement:\*\* Successfully demonstrated that XGBoost with engineered features outperforms traditional statistical methods by 40-60% on energy demand forecasting.
 
+## 📸 Project Screenshots
+
+### Exploratory Data Analysis
+<p align="center">
+  <img src="screenshots/02_eda_full_timeseries_patterns.png" width="800" alt="Full Time Series"/>
+  <br><em>145,392 hourly observations showing clear seasonal patterns</em>
+</p>
+
+<p align="center">
+  <img src="screenshots/04_eda_hourly_demand_cycle.png" width="800" alt="Hourly Pattern"/>
+  <br><em>Daily cycle with peak demand at 6-8 PM (36,500 MW) and minimum at 3-5 AM (25,700 MW)</em>
+</p>
+
+### Feature Engineering
+<p align="center">
+  <img src="screenshots/07_feature_eng_lag_correlation.png" width="800" alt="Lag Correlation"/>
+  <br><em>Strong correlations between current demand and lag features (0.975 for lag_1)</em>
+</p>
+
+<p align="center">
+  <img src="screenshots/08_feature_eng_top_features.png" width="800" alt="Top Features"/>
+  <br><em>Top 20 features by correlation - rolling statistics dominate</em>
+</p>
+
+### Model Results
+
+#### ARIMA - Statistical Baseline
+<p align="center">
+  <img src="screenshots/11_arima_first_week_detail.png" width="800" alt="ARIMA First Week"/>
+  <br><em>ARIMA fails to capture daily cycles - MAPE: 36.74%</em>
+</p>
+
+#### Prophet - Seasonal Expert
+<p align="center">
+  <img src="screenshots/15_prophet_first_week_detail.png" width="800" alt="Prophet First Week"/>
+  <br><em>Prophet successfully captures daily patterns - MAPE: 9.80%</em>
+</p>
+
+<p align="center">
+  <img src="screenshots/12_prophet_seasonal_components.png" width="800" alt="Prophet Components"/>
+  <br><em>Automatic decomposition into trend, yearly, weekly, and daily seasonality</em>
+</p>
+
+#### XGBoost - Production Champion 🏆
+<p align="center">
+  <img src="screenshots/18_xgboost_first_week_perfect.png" width="800" alt="XGBoost First Week"/>
+  <br><em>Near-perfect predictions - MAPE: 0.10%</em>
+</p>
+
+<p align="center">
+  <img src="screenshots/17_xgboost_feature_importance.png" width="800" alt="Feature Importance"/>
+  <br><em>Rolling_mean_3 dominates, lag features critical</em>
+</p>
+
+#### LSTM - Deep Learning
+<p align="center">
+  <img src="screenshots/23_lstm_first_week_detail.png" width="800" alt="LSTM First Week"/>
+  <br><em>LSTM learns patterns without features - MAPE: 0.84%</em>
+</p>
+
+### Model Comparison
+<p align="center">
+  <img src="screenshots/25_comparison_metrics_visualization.png" width="800" alt="Metrics Comparison"/>
+  <br><em>XGBoost outperforms all models by 99% (ARIMA) and 98% (Prophet)</em>
+</p>
+
+<p align="center">
+  <img src="screenshots/26_comparison_first_week_all_models.png" width="800" alt="All Models"/>
+  <br><em>Visual comparison shows ARIMA's failure vs ML/DL precision</em>
+</p>
+
+<p align="center">
+  <img src="screenshots/24_comparison_full_report.png" width="600" alt="Full Report"/>
+  <br><em>Comprehensive performance metrics and rankings</em>
+</p>
 
 
 \## 🚀 Models Implemented
