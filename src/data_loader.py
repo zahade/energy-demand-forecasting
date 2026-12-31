@@ -82,9 +82,9 @@ class EnergyDataLoader:
         print(f"   Zero values: {zeros:,}")
         
         # Check time gaps
-        self.df['time_diff'] = self.df['timestamp'].diff()
+        time_diff = self.df['timestamp'].diff()   # local variable: keep it out of the dataframe
         expected_freq = pd.Timedelta(hours=1)
-        gaps = (self.df['time_diff'] != expected_freq).sum()
+        gaps = (time_diff != expected_freq).sum()
         print(f"   Time gaps (non-hourly): {gaps:,}")
         
         # Statistics
@@ -142,20 +142,24 @@ class EnergyDataLoader:
         return self.train, self.test
     
     def save_processed_data(self):
-        """Save processed data."""
+        """Save processed data into <repo>/data/processed (created if missing)."""
         print("\n💾 Saving processed data...")
-        
+
+        # Always resolve from the repo root, so it works from any notebook folder
+        out_dir = Path(__file__).resolve().parents[1] / "data" / "processed"
+        out_dir.mkdir(parents=True, exist_ok=True)
+
         # Save full dataset
-        self.df.to_csv('data/processed/energy_data_clean.csv', index=False)
-        print("   ✓ Saved: data/processed/energy_data_clean.csv")
-        
+        self.df.to_csv(out_dir / "energy_data_clean.csv", index=False)
+        print(f"   ✓ Saved: {out_dir / 'energy_data_clean.csv'}")
+
         # Save train/test splits
         if self.train is not None and self.test is not None:
-            self.train.to_csv('data/processed/train.csv', index=False)
-            self.test.to_csv('data/processed/test.csv', index=False)
-            print("   ✓ Saved: data/processed/train.csv")
-            print("   ✓ Saved: data/processed/test.csv")
-    
+            self.train.to_csv(out_dir / "train.csv", index=False)
+            self.test.to_csv(out_dir / "test.csv", index=False)
+            print(f"   ✓ Saved: {out_dir / 'train.csv'}")
+            print(f"   ✓ Saved: {out_dir / 'test.csv'}")
+
     def get_summary(self):
         """Get dataset summary."""
         summary = {

@@ -10,11 +10,11 @@ A comprehensive time-series forecasting system that predicts hourly electricity 
 
 
 
-This project builds and compares 4 different forecasting models to predict hourly energy consumption for the PJM electricity market. The system processes 100,000+ hourly observations, engineers 50+ features, and achieves 3-7% MAPE on 90-day forecasts.
+This project builds and compares 4 different forecasting models to predict hourly energy consumption for the PJM electricity market. The system processes 100,000+ hourly observations, engineers 50+ features, and reaches 0.53% MAPE for one-hour-ahead forecasts on a 90-day held-out test set (3.90% for a persistence baseline).
 
 
 
-\*\*Key Achievement:\*\* Successfully demonstrated that XGBoost with engineered features outperforms traditional statistical methods by 40-60% on energy demand forecasting.
+\*\*Key Result:\*\* With leakage-free lag and rolling features, XGBoost cuts one-hour-ahead error by 86% versus a persistence baseline (0.53% vs 3.90% MAPE). ARIMA and Prophet are 90-day multi-step forecasts, a different and harder task, so they are not directly comparable.
 
 ## 📸 Project Screenshots
 
@@ -62,24 +62,24 @@ This project builds and compares 4 different forecasting models to predict hourl
 #### XGBoost - Production Champion 🏆
 <p align="center">
   <img src="screenshots/18_xgboost_first_week_perfect.png" width="800" alt="XGBoost First Week"/>
-  <br><em>Near-perfect predictions - MAPE: 0.10%</em>
+  <br><em>XGBoost one-hour-ahead predictions - MAPE: 0.53%</em>
 </p>
 
 <p align="center">
   <img src="screenshots/17_xgboost_feature_importance.png" width="800" alt="Feature Importance"/>
-  <br><em>Rolling_mean_3 dominates, lag features critical</em>
+  <br><em>Lag features dominate (figure from an earlier run; being regenerated after the leakage fix)</em>
 </p>
 
 #### LSTM - Deep Learning
 <p align="center">
   <img src="screenshots/23_lstm_first_week_detail.png" width="800" alt="LSTM First Week"/>
-  <br><em>LSTM learns patterns without features - MAPE: 0.84%</em>
+  <br><em>LSTM sequence model - MAPE: 0.90%</em>
 </p>
 
 ### Model Comparison
 <p align="center">
   <img src="screenshots/25_comparison_metrics_visualization.png" width="800" alt="Metrics Comparison"/>
-  <br><em>XGBoost outperforms all models by 99% (ARIMA) and 98% (Prophet)</em>
+  <br><em>One-hour-ahead models (XGBoost, LSTM) vs 90-day multi-step models (ARIMA, Prophet)</em>
 </p>
 
 <p align="center">
@@ -129,7 +129,7 @@ This project builds and compares 4 different forecasting models to predict hourl
 
 \- Early stopping and hyperparameter tuning
 
-\- \*\*Best performer: 3-5% MAPE\*\*
+\- \*\*Best performer: 0.53% MAPE (one-hour-ahead)\*\*
 
 
 
@@ -149,21 +149,27 @@ This project builds and compares 4 different forecasting models to predict hourl
 
 
 
-| Model | RMSE (MW) | MAE (MW) | MAPE (%) | R² Score |
+| Model | Forecast task | RMSE (MW) | MAPE (%) | R² |
 
-|-------|-----------|----------|----------|----------|
+|-------|---------------|-----------|----------|----|
 
-| ARIMA | ~2500 | ~1800 | 12-15% | 0.85-0.90 |
+| Persistence (1h ago) | 1h ahead | n/a | 3.90 | n/a |
 
-| Prophet | ~2200 | ~1600 | 8-12% | 0.88-0.92 |
+| Same hour yesterday | 1h ahead | n/a | 9.09 | n/a |
 
-| \*\*XGBoost\*\* | \*\*~1500\*\* | \*\*~1100\*\* | \*\*3-7%\*\* | \*\*0.93-0.96\*\* |
+| Same hour last week | 1h ahead | n/a | 12.08 | n/a |
 
-| LSTM | ~1800 | ~1300 | 5-9% | 0.90-0.94 |
+| ARIMA | 90-day multi-step | 15,052 | 36.74 | -3.01 |
 
+| Prophet | 90-day multi-step | 4,421 | 9.80 | 0.65 |
 
+| \*\*XGBoost\*\* | 1h ahead | \*\*237\*\* | \*\*0.53\*\* | \*\*0.999\*\* |
 
-\*Results may vary based on dataset and hyperparameters\*
+| LSTM | 1h ahead | 367 | 0.90 | 0.998 |
+
+Evaluated on the final 90 days (2,160 hours), split by time. XGBoost and LSTM use true recent values, so compare them with the persistence baselines. ARIMA and Prophet forecast the whole 90 days ahead, so compare them with each other.
+
+\*\*Note on an earlier version:\*\* an earlier run reported 0.10% MAPE (R²=0.9999). That came from target leakage, where rolling and difference features included the current target value. The features now use only past data (`shift(1)`), which gives the figures above.
 
 
 
@@ -469,7 +475,7 @@ energy-demand-forecasting/
 
 1\. \*\*XGBoost\*\* is the clear winner
 
-&nbsp;  - Best MAPE: 3-7%
+&nbsp;  - Best MAPE: 0.53% (one-hour-ahead)
 
 &nbsp;  - Leverages all engineered features
 
@@ -513,7 +519,7 @@ energy-demand-forecasting/
 
 
 
-\- \*\*Feature engineering is critical\*\*: XGBoost's 40-60% improvement comes from engineered features
+\- \*\*Feature engineering is critical\*\*: the lag features are what let XGBoost cut error by 86% versus the persistence baseline
 
 \- \*\*Seasonality matters\*\*: Daily, weekly, and yearly patterns are strong
 

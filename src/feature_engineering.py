@@ -96,26 +96,15 @@ class TimeSeriesFeatureEngineer:
         
         print(f"📊 Creating rolling features: {windows}...")
         
+        # IMPORTANT: shift(1) first, so the window only contains PAST values.
+        # Without it the window includes the current hour's target (data leakage).
+        past = self.df[self.target_col].shift(1)
+
         for window in windows:
-            # Rolling mean
-            self.df[f'rolling_mean_{window}'] = (
-                self.df[self.target_col].rolling(window=window).mean()
-            )
-            
-            # Rolling std
-            self.df[f'rolling_std_{window}'] = (
-                self.df[self.target_col].rolling(window=window).std()
-            )
-            
-            # Rolling min
-            self.df[f'rolling_min_{window}'] = (
-                self.df[self.target_col].rolling(window=window).min()
-            )
-            
-            # Rolling max
-            self.df[f'rolling_max_{window}'] = (
-                self.df[self.target_col].rolling(window=window).max()
-            )
+            self.df[f'rolling_mean_{window}'] = past.rolling(window=window).mean()
+            self.df[f'rolling_std_{window}'] = past.rolling(window=window).std()
+            self.df[f'rolling_min_{window}'] = past.rolling(window=window).min()
+            self.df[f'rolling_max_{window}'] = past.rolling(window=window).max()
         
         print(f"   ✓ Created {len(windows) * 4} rolling features")
     
@@ -123,14 +112,18 @@ class TimeSeriesFeatureEngineer:
         """Create difference features."""
         print("📉 Creating difference features...")
         
-        # First difference (change from previous hour)
-        self.df['diff_1'] = self.df[self.target_col].diff(1)
-        
-        # Difference from same hour yesterday
-        self.df['diff_24'] = self.df[self.target_col].diff(24)
-        
-        # Difference from same hour last week
-        self.df['diff_168'] = self.df[self.target_col].diff(168)
+        # Computed on the target shifted by one hour. An unshifted diff(1) plus lag_1
+        # equals the target exactly, which leaks the answer to the model.
+        past = self.df[self.target_col].shift(1)
+
+        # Change over the previous hour (known at forecast time)
+        self.df['diff_1'] = past.diff(1)
+
+        # Change vs. the same hour a day earlier, as of the previous hour
+        self.df['diff_24'] = past.diff(24)
+
+        # Change vs. the same hour a week earlier, as of the previous hour
+        self.df['diff_168'] = past.diff(168)
         
         print(f"   ✓ Created 3 difference features")
     
