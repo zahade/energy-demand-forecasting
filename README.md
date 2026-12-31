@@ -1,18 +1,10 @@
 \# ⚡ Energy Demand Forecasting System
 
-
-
 A comprehensive time-series forecasting system that predicts hourly electricity demand using multiple approaches: ARIMA, Prophet, XGBoost, and LSTM. This project demonstrates expertise in statistical modeling, machine learning, and deep learning for energy sector applications.
-
-
 
 \## 🎯 Project Overview
 
-
-
 This project builds and compares 4 different forecasting models to predict hourly energy consumption for the PJM electricity market. The system processes 100,000+ hourly observations, engineers 50+ features, and reaches 0.53% MAPE for one-hour-ahead forecasts on a 90-day held-out test set (3.90% for a persistence baseline).
-
-
 
 \*\*Key Result:\*\* With leakage-free lag and rolling features, XGBoost cuts one-hour-ahead error by 86% versus a persistence baseline (0.53% vs 3.90% MAPE). ARIMA and Prophet are 90-day multi-step forecasts, a different and harder task, so they are not directly comparable.
 
@@ -35,11 +27,6 @@ This project builds and compares 4 different forecasting models to predict hourl
   <br><em>Strong correlations between current demand and lag features (0.975 for lag_1)</em>
 </p>
 
-<p align="center">
-  <img src="screenshots/08_feature_eng_top_features.png" width="800" alt="Top Features"/>
-  <br><em>Top 20 features by correlation - rolling statistics dominate</em>
-</p>
-
 ### Model Results
 
 #### ARIMA - Statistical Baseline
@@ -59,43 +46,10 @@ This project builds and compares 4 different forecasting models to predict hourl
   <br><em>Automatic decomposition into trend, yearly, weekly, and daily seasonality</em>
 </p>
 
-#### XGBoost - Production Champion 🏆
-<p align="center">
-  <img src="screenshots/18_xgboost_first_week_perfect.png" width="800" alt="XGBoost First Week"/>
-  <br><em>XGBoost one-hour-ahead predictions - MAPE: 0.53%</em>
-</p>
-
-<p align="center">
-  <img src="screenshots/17_xgboost_feature_importance.png" width="800" alt="Feature Importance"/>
-  <br><em>Lag features dominate (figure from an earlier run; being regenerated after the leakage fix)</em>
-</p>
-
-#### LSTM - Deep Learning
-<p align="center">
-  <img src="screenshots/23_lstm_first_week_detail.png" width="800" alt="LSTM First Week"/>
-  <br><em>LSTM sequence model - MAPE: 0.90%</em>
-</p>
-
-### Model Comparison
-<p align="center">
-  <img src="screenshots/25_comparison_metrics_visualization.png" width="800" alt="Metrics Comparison"/>
-  <br><em>One-hour-ahead models (XGBoost, LSTM) vs 90-day multi-step models (ARIMA, Prophet)</em>
-</p>
-
-<p align="center">
-  <img src="screenshots/26_comparison_first_week_all_models.png" width="800" alt="All Models"/>
-  <br><em>Visual comparison shows ARIMA's failure vs ML/DL precision</em>
-</p>
-
-<p align="center">
-  <img src="screenshots/24_comparison_full_report.png" width="600" alt="Full Report"/>
-  <br><em>Comprehensive performance metrics and rankings</em>
-</p>
-
+#### XGBoost and LSTM
+_Plots for XGBoost, LSTM and the model comparison are being regenerated after the leakage fix. The current results are in the table under Performance Comparison._
 
 \## 🚀 Models Implemented
-
-
 
 \### 1. \*\*ARIMA (AutoRegressive Integrated Moving Average)\*\*
 
@@ -107,8 +61,6 @@ This project builds and compares 4 different forecasting models to predict hourl
 
 \- 95% confidence intervals
 
-
-
 \### 2. \*\*Prophet (Facebook's Time-Series Tool)\*\*
 
 \- Multiple seasonality modeling (daily, weekly, yearly)
@@ -118,8 +70,6 @@ This project builds and compares 4 different forecasting models to predict hourl
 \- Robust to missing data and outliers
 
 \- Automatic changepoint detection
-
-
 
 \### 3. \*\*XGBoost (Gradient Boosting)\*\*
 
@@ -131,8 +81,6 @@ This project builds and compares 4 different forecasting models to predict hourl
 
 \- \*\*Best performer: 0.53% MAPE (one-hour-ahead)\*\*
 
-
-
 \### 4. \*\*LSTM (Long Short-Term Memory)\*\*
 
 \- Deep learning sequence modeling
@@ -143,11 +91,7 @@ This project builds and compares 4 different forecasting models to predict hourl
 
 \- Learns complex temporal patterns
 
-
-
 \## 📊 Performance Comparison
-
-
 
 | Model | Forecast task | RMSE (MW) | MAPE (%) | R² |
 
@@ -171,11 +115,7 @@ Evaluated on the final 90 days (2,160 hours), split by time. XGBoost and LSTM us
 
 \*\*Note on an earlier version:\*\* an earlier run reported 0.10% MAPE (R²=0.9999). That came from target leakage, where rolling and difference features included the current target value. The features now use only past data (`shift(1)`), which gives the figures above.
 
-
-
 \## 🛠️ Technology Stack
-
-
 
 | Component | Technology | Purpose |
 
@@ -197,11 +137,7 @@ Evaluated on the final 90 days (2,160 hours), split by time. XGBoost and LSTM us
 
 | \*\*Deployment\*\* | Streamlit | Dashboard (optional) |
 
-
-
 \## 📦 Installation
-
-
 
 \### Prerequisites
 
@@ -209,11 +145,7 @@ Evaluated on the final 90 days (2,160 hours), split by time. XGBoost and LSTM us
 
 \- pip or conda
 
-
-
 \### Setup
-
-
 
 1\. \*\*Clone the repository\*\*
 
@@ -224,8 +156,6 @@ git clone https://github.com/yourusername/energy-demand-forecasting.git
 cd energy-demand-forecasting
 
 ```
-
-
 
 2\. \*\*Create virtual environment\*\*
 
@@ -239,8 +169,6 @@ venv\\Scripts\\activate  # Windows
 
 ```
 
-
-
 3\. \*\*Install dependencies\*\*
 
 ```bash
@@ -249,23 +177,15 @@ pip install -r requirements.txt
 
 ```
 
-
-
 4\. \*\*Download dataset\*\*
 
 \- PJM Hourly Energy Consumption: \[Kaggle Link](https://www.kaggle.com/datasets/robikscube/hourly-energy-consumption)
 
 \- Place `PJME\_hourly.csv` in `data/raw/`
 
-
-
 \## 🚀 Usage
 
-
-
 \### Run Complete Pipeline
-
-
 
 \*\*Option 1: Jupyter Notebooks (Recommended for exploration)\*\*
 
@@ -274,8 +194,6 @@ pip install -r requirements.txt
 jupyter notebook
 
 ```
-
-
 
 Navigate to `notebooks/` and run in order:
 
@@ -293,8 +211,6 @@ Navigate to `notebooks/` and run in order:
 
 7\. `07\_model\_comparison.ipynb` - Compare all models
 
-
-
 \*\*Option 2: Python Scripts\*\*
 
 ```bash
@@ -302,8 +218,6 @@ Navigate to `notebooks/` and run in order:
 \# Process data
 
 python src/data\_loader.py
-
-
 
 \# Train models
 
@@ -315,15 +229,11 @@ python src/models/xgboost\_model.py
 
 python src/models/lstm\_model.py
 
-
-
 \# Compare results
 
 python src/evaluation.py
 
 ```
-
-
 
 \### Quick Start with Pre-trained Models
 
@@ -333,29 +243,21 @@ from src.models.xgboost\_model import XGBoostForecaster
 
 import pandas as pd
 
-
-
 \# Load model
 
 model = XGBoostForecaster()
 
 model.load\_model('models/xgboost\_model.pkl')
 
-
-
 \# Load test data
 
 test = pd.read\_csv('data/processed/test\_featured.csv')
-
-
 
 \# Make predictions
 
 predictions = model.predict(test)
 
 ```
-
-
 
 \## 📁 Project Structure
 
@@ -423,11 +325,7 @@ energy-demand-forecasting/
 
 ```
 
-
-
 \## 🔬 Key Features Engineered
-
-
 
 \*\*Temporal Features (9):\*\*
 
@@ -435,43 +333,27 @@ energy-demand-forecasting/
 
 \- Weekend indicator
 
-
-
 \*\*Cyclical Features (8):\*\*
 
 \- Sine/cosine encoding for hour, day of week, month, day of year
-
-
 
 \*\*Lag Features (6):\*\*
 
 \- Past 1, 2, 3 hours, 1 day, 2 days, 1 week
 
-
-
 \*\*Rolling Statistics (20):\*\*
 
 \- Moving average, std, min, max for windows: 3h, 6h, 12h, 24h, 168h
-
-
 
 \*\*Difference Features (3):\*\*
 
 \- 1-hour, 24-hour, and 168-hour differences
 
-
-
 \*\*Total: 50+ features\*\*
-
-
 
 \## 📈 Results \& Insights
 
-
-
 \### Model Performance Summary
-
-
 
 1\. \*\*XGBoost\*\* is the clear winner
 
@@ -483,8 +365,6 @@ energy-demand-forecasting/
 
 &nbsp;  - Feature importance insights
 
-
-
 2\. \*\*LSTM\*\* performs well on sequences
 
 &nbsp;  - Good for capturing complex patterns
@@ -492,8 +372,6 @@ energy-demand-forecasting/
 &nbsp;  - No feature engineering needed
 
 &nbsp;  - Slower training time
-
-
 
 3\. \*\*Prophet\*\* excellent for business use
 
@@ -503,8 +381,6 @@ energy-demand-forecasting/
 
 &nbsp;  - Robust to missing data
 
-
-
 4\. \*\*ARIMA\*\* serves as solid baseline
 
 &nbsp;  - Fast and interpretable
@@ -513,11 +389,7 @@ energy-demand-forecasting/
 
 &nbsp;  - Limited by linear assumptions
 
-
-
 \### Key Learnings
-
-
 
 \- \*\*Feature engineering is critical\*\*: the lag features are what let XGBoost cut error by 86% versus the persistence baseline
 
@@ -527,11 +399,7 @@ energy-demand-forecasting/
 
 \- \*\*Ensemble potential\*\*: Combining models could yield even better results
 
-
-
 \## 🎓 Skills Demonstrated
-
-
 
 \- ✅ Time-series analysis and forecasting
 
@@ -551,11 +419,7 @@ energy-demand-forecasting/
 
 \- ✅ Production-ready code structure
 
-
-
 \## 🔮 Future Enhancements
-
-
 
 \- \[ ] Deploy Streamlit dashboard for real-time forecasting
 
@@ -573,19 +437,11 @@ energy-demand-forecasting/
 
 \- \[ ] Add more sophisticated feature selection
 
-
-
 \## 📝 License
-
-
 
 MIT License - Feel free to use for learning and portfolio purposes
 
-
-
 \## 👤 Author
-
-
 
 \*\*Alzahad Nowshad\*\*
 
@@ -595,11 +451,7 @@ MIT License - Feel free to use for learning and portfolio purposes
 
 \- Email: alzahad200@gmail.com
 
-
-
 \## 🙏 Acknowledgments
-
-
 
 \- PJM Interconnection for the dataset
 
@@ -609,11 +461,7 @@ MIT License - Feel free to use for learning and portfolio purposes
 
 \- XGBoost and TensorFlow communities
 
-
-
 ---
-
-
 
 \*\*⭐ If you find this project helpful, please star it on GitHub!\*\*
 
